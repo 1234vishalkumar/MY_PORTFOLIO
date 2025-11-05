@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Vishal Kumar - Portfolio</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: { 500: '#3b82f6', 600: '#2563eb' },
+            secondary: { 500: '#8b5cf6', 600: '#7c3aed' }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+    body {
+      font-family: 'Inter', sans-serif;
+      scroll-behavior: smooth;
+    }
+    .nav-link {
+      transition: all 0.3s ease;
+    }
+    .nav-link.active {
+      color: #3b82f6;
+      font-weight: 600;
+    }
+    .project-card:hover {
+      transform: translateY(-5px);
+    }
+    .social-icon:hover {
+      transform: translateY(-3px);
+    }
+    .skill-icon {
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+    }
+    [contenteditable]:focus {
+      outline: 2px solid #3b82f6;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-900 dark:bg-gray-900 dark:text-white">
+  <!-- Navigation -->
+  <nav class="fixed w-full z-50 bg-white dark:bg-gray-800 shadow-lg transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <div class="flex items-center">
+          <span id="nav-name" class="text-xl font-bold bg-gradient-to-r from-blue-500 to-purple-600 bg-clip-text text-transparent" contenteditable="true">
+            Vishal Kumar
+          </span>
+        </div>
+        <div class="hidden md:flex space-x-8">
+          <a href="#home" class="nav-link capitalize text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white">home</a>
+          <a href="#about" class="nav-link capitalize text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white">about</a>
+          <a href="#skills" class="nav-link capitalize text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white">skills</a>
+          <a href="#projects" class="nav-link capitalize text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white">projects</a>
+          <a href="#experience" class="nav-link capitalize text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white">experience</a>
+          <a href="#contact" class="nav-link capitalize text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white">contact</a>
+        </div>
+        <div class="flex items-center space-x-4">
+          <button id="darkModeToggle" class="p-2 rounded-full bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-yellow-400">
+            <i class="fas fa-moon"></i>
+          </button>
+          <button id="mobileMenuBtn" class="md:hidden p-2 rounded-md">
+            <div class="w-6 h-0.5 bg-current mb-1.5"></div>
+            <div class="w-6 h-0.5 bg-current mb-1.5"></div>
+            <div class="w-6 h-0.5 bg-current"></div>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div id="mobileMenu" class="hidden md:hidden bg-white dark:bg-gray-800 border-t">
+      <div class="px-4 py-2 space-y-2">
+        <a href="#home" class="block w-full text-left py-2 capitalize text-gray-700 dark:text-gray-300">home</a>
+        <a href="#about" class="block w-full text-left py-2 capitalize text-gray-700 dark:text-gray-300">about</a>
+        <a href="#skills" class="block w-full text-left py-2 capitalize text-gray-700 dark:text-gray-300">skills</a>
+        <a href="#projects" class="block w-full text-left py-2 capitalize text-gray-700 dark:text-gray-300">projects</a>
+        <a href="#experience" class="block w-full text-left py-2 capitalize text-gray-700 dark:text-gray-300">experience</a>
+        <a href="#contact" class="block w-full text-left py-2 capitalize text-gray-700 dark:text-gray-300">contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="home" class="pt-16 min-h-screen flex items-center">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div class="space-y-8">
+          <div class="space-y-4">
+            <h1 id="hero-title" contenteditable="true" class="text-4xl md:text-6xl font-bold">
+              Hi, I'm <span class="bg-gradient-to-r from-blue-500 to-purple-600 bg-clip-text text-transparent">Vishal Kumar</span>
+            </h1>
+            <p id="hero-subtitle" contenteditable="true" class="text-xl md:text-2xl font-light">
+              Engineering student passionate about data, technology, and innovation.
+            </p>
+          </div>
+          <p id="hero-desc" contenteditable="true" class="text-lg max-w-2xl text-gray-600 dark:text-gray-300">
+            I'm a dedicated Information Science Engineering student with a keen interest in building efficient systems 
+            and exploring emerging technologies. When I'm not coding, you'll find me diving deep into data analytics 
+            or experimenting with AI applications.
+          </p>
+          <button class="bg-gradient-to-r from-blue-500 to-purple-600 text-white px-8 py-3 rounded-full font-semibold flex items-center space-x-2 hover:shadow-lg transition-all duration-300 transform hover:scale-105">
+            <i class="fas fa-download mr-2"></i>
+            <span>Download Resume</span>
+          </button>
+        </div>
+
+        <div class="flex justify-center">
+          <div class="relative">
+            <label for="profile-upload" class="cursor-pointer">
+              <div class="w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden border-4 border-white shadow-2xl">
+                <img id="profile-img" src="images/profile.jpg" alt="Vishal Kumar" class="w-full h-full object-cover">
+              </div>
+            </label>
+            <input type="file" id="profile-upload" accept="image/*" class="hidden" />
+            <div class="absolute -bottom-4 -right-4 bg-blue-500 text-white px-4 py-2 rounded-full font-semibold">
+              ISE Student
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="flex justify-center mt-16">
+        <a href="#about" class="animate-bounce">
+          <i class="fas fa-chevron-down text-3xl text-blue-500"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">About Me</h2>
+        <div class="w-24 h-1 bg-gradient-to-r from-blue-500 to-purple-600 mx-auto"></div>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+        <div class="p-8 rounded-2xl bg-white dark:bg-gray-800 shadow-lg" contenteditable="true" id="about-journey">
+          <h3 class="text-2xl font-bold mb-6">My Journey</h3>
+          <p class="mb-4 text-gray-600 dark:text-gray-300">
+            Vishal Kumar is a dedicated Information Science Engineering student with interests in data analytics, 
+            software development, and AI applications. I enjoy building efficient systems and learning emerging technologies 
+            that can make a real impact in people's lives.
+          </p>
+          <p class="text-gray-600 dark:text-gray-300">
+            My academic journey has been complemented by hands-on projects and internships that have helped me 
+            develop a strong foundation in both theoretical concepts and practical applications.
+          </p>
+        </div>
+        <div class="space-y-8">
+          <div class="p-6 rounded-2xl bg-white dark:bg-gray-800 shadow-lg" contenteditable="true" id="education">
+            <h3 class="text-xl font-bold mb-4">Education</h3>
+            <div class="space-y-3">
+              <div>
+                <h4 class="font-semibold">B.Tech in Information Science & Engineering</h4>
+                <p class="text-sm text-gray-500 dark:text-gray-400">XYZ Engineering College</p>
+                <p class="text-sm text-gray-500 dark:text-gray-400">2021 - 2025</p>
+              </div>
+            </div>
+          </div>
+          <div class="p-6 rounded-2xl bg-white dark:bg-gray-800 shadow-lg" contenteditable="true" id="hobbies">
+            <h3 class="text-xl font-bold mb-4">Hobbies & Goals</h3>
+            <p class="text-gray-600 dark:text-gray-300">
+              When I'm not coding or analyzing data, I enjoy reading about emerging technologies, 
+              participating in coding competitions, and contributing to open-source projects. 
+              My goal is to become a data scientist who can solve real-world problems through innovative solutions.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills" class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">Technical Skills</h2>
+        <div class="w-24 h-1 bg-gradient-to-r from-blue-500 to-purple-600 mx-auto"></div>
+      </div>
+      <div id="skills-container" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6">
+        <!-- Skills loaded via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects" class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">Projects</h2>
+        <div class="w-24 h-1 bg-gradient-to-r from-blue-500 to-purple-600 mx-auto"></div>
+      </div>
+      <div id="projects-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Projects loaded via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience Section -->
+  <section id="experience" class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">Experience & Achievements</h2>
+        <div class="w-24 h-1 bg-gradient-to-r from-blue-500 to-purple-600 mx-auto"></div>
+      </div>
+      <div id="experience-container" class="space-y-8">
+        <!-- Experience loaded via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">Let's Connect</h2>
+        <p id="contact-intro" contenteditable="true" class="text-xl max-w-2xl mx-auto text-gray-600 dark:text-gray-300">
+          I'm always excited to collaborate on interesting projects and learn from others. 
+          Feel free to reach out!
+        </p>
+        <div class="w-24 h-1 bg-gradient-to-r from-blue-500 to-purple-600 mx-auto mt-4"></div>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+        <div class="p-8 rounded-2xl bg-white dark:bg-gray-800 shadow-lg">
+          <form class="space-y-6">
+            <div><label class="block text-sm font-medium mb-2">Name</label>
+              <input type="text" class="w-full px-4 py-3 rounded-lg border bg-white dark:bg-gray-700 border-gray-300 dark:border-gray-600 text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Your name"/>
+            </div>
+            <div><label class="block text-sm font-medium mb-2">Email</label>
+              <input type="email" class="w-full px-4 py-3 rounded-lg border bg-white dark:bg-gray-700 border-gray-300 dark:border-gray-600 text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="your.email@example.com"/>
+            </div>
+            <div><label class="block text-sm font-medium mb-2">Message</label>
+              <textarea rows="5" class="w-full px-4 py-3 rounded-lg border bg-white dark:bg-gray-700 border-gray-300 dark:border-gray-600 text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Your message here..."></textarea>
+            </div>
+            <button type="submit" class="w-full bg-gradient-to-r from-blue-500 to-purple-600 text-white py-3 rounded-lg font-semibold hover:shadow-lg transition-all duration-300">Send Message</button>
+          </form>
+        </div>
+        <div class="space-y-8">
+          <div class="p-6 rounded-2xl bg-white dark:bg-gray-800 shadow-lg" contenteditable="true" id="contact-info">
+            <h3 class="text-xl font-bold mb-4">Contact Information</h3>
+            <div class="space-y-4">
+              <div class="flex items-center space-x-3"><i class="fas fa-envelope text-blue-500"></i> <span>vk3785940@gmail.com</span></div>
+              <div class="flex items-center space-x-3"><i class="fas fa-phone text-blue-500"></i> <span>+91 7019378594</span></div>
+              <div class="flex items-center space-x-3"><i class="fas fa-map-marker-alt text-blue-500"></i> <span>Bangalore, India</span></div>
+            </div>
+          </div>
+          <div class="p-6 rounded-2xl bg-white dark:bg-gray-800 shadow-lg">
+            <h3 class="text-xl font-bold mb-4">Follow Me</h3>
+            <div class="flex space-x-4">
+              <a href="https://www.instagram.com/vi_shal__k/" target="_blank" class="social-icon p-3 rounded-full bg-gradient-to-r from-purple-500 to-pink-500 text-white hover:opacity-80 transition-all duration-200">
+                <i class="fab fa-instagram"></i>
+              </a>
+              <a href="https://github.com/1234vishalkumar" target="_blank" class="social-icon p-3 rounded-full bg-gray-800 text-white hover:bg-gray-900 transition-all duration-200">
+                <i class="fab fa-github"></i>
+              </a>
+              <a href="https://www.linkedin.com/in/vishal-kumar-029345324?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" class="social-icon p-3 rounded-full bg-blue-500 text-white hover:bg-blue-600 transition-all duration-200">
+                <i class="fab fa-linkedin-in"></i>
+              </a>
+              <a href="mailto:vk3785940@gmail.com" class="social-icon p-3 rounded-full bg-red-500 text-white hover:bg-red-600 transition-all duration-200">
+                <i class="fas fa-envelope"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-8 bg-gray-100 dark:bg-gray-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row justify-between items-center">
+        <div class="mb-4 md:mb-0">
+          <p id="footer-text" contenteditable="true" class="text-lg font-semibold">© 2025 Vishal Kumar</p>
+        </div>
+        <div class="flex space-x-4">
+          <a href="https://www.linkedin.com/in/vishal-kumar-029345324?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" class="text-gray-600 hover:text-blue-500 transition-colors duration-200 dark:text-gray-400">
+            <i class="fab fa-linkedin-in"></i>
+          </a>
+          <a href="https://github.com/1234vishalkumar" target="_blank" class="text-gray-600 hover:text-gray-800 transition-colors duration-200 dark:text-gray-400">
+            <i class="fab fa-github"></i>
+          </a>
+          <a href="https://www.instagram.com/vi_shal__k/" target="_blank" class="text-gray-600 hover:text-purple-500 transition-colors duration-200 dark:text-gray-400">
+            <i class="fab fa-instagram"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Default data with your new ML project
+    const defaultData = {
+      skills: [
+        {abbr: 'P', name: 'Python'},
+        {abbr: 'C', name: 'C'},
+        {abbr: 'M', name: 'MongoDB'},
+        {abbr: 'S', name: 'SQL'},
+        {abbr: 'DA', name: 'Data Analysis'},
+        {abbr: 'ML', name: 'Machine Learning'},
+        {abbr: 'H', name: 'HTML/CSS'},
+        {abbr: 'JS', name: 'JavaScript'},
+        {abbr: 'G', name: 'Git'},
+        {abbr: 'V', name: 'VS Code'},
+        {abbr: 'T', name: 'Tableau'},
+        {abbr: 'PB', name: 'PowerBI'}
+      ],
+      projects: [
+        {
+          title: "Interactive Website for Rare Disease Condition",
+          desc: "A comprehensive web platform providing information and resources for rare disease patients and caregivers.",
+          tags: ["HTML", "CSS", "JavaScript", "React"]
+        },
+        {
+          title: "Data Visualization Dashboard using Python",
+          desc: "Interactive dashboard showcasing data analytics capabilities with real-time visualizations and insights.",
+          tags: ["Python", "Pandas", "Matplotlib", "Streamlit"]
+        },
+        {
+          title: "Portfolio Website using HTML/CSS/JS",
+          desc: "My personal portfolio website built with modern web technologies and responsive design principles.",
+          tags: ["HTML", "CSS", "JavaScript", "TailwindCSS"]
+        },
+        {
+          title: "Fake News Detector",
+          desc: "A machine learning model that classifies news articles as real or fake using NLP and logistic regression.",
+          tags: ["Python", "NLP", "Scikit-learn", "Pandas", "TF-IDF"]
+        }
+      ],
+      experiences: [
+        {
+          title: "Data Analytics Intern",
+          company: "Tech Solutions Inc.",
+          date: "Jun 2023 - Aug 2023",
+          desc: "Worked on data cleaning, analysis, and visualization projects using Python and SQL."
+        },
+        {
+          title: "Hackathon Winner",
+          company: "CodeFest 2023",
+          date: "Mar 2023",
+          desc: "Led a team to develop an innovative solution for sustainable energy management."
+        },
+        {
+          title: "Machine Learning Certification",
+          company: "Coursera - DeepLearning.AI",
+          date: "Jan 2023 - Apr 2023",
+          desc: "Completed comprehensive course on machine learning fundamentals and applications."
+        }
+      ]
+    };
+
+    // Save editable content
+    function setupEditable(selector, key) {
+      const el = document.querySelector(selector);
+      if (!el) return;
+      const saved = localStorage.getItem(key);
+      if (saved) el.innerHTML = saved;
+      el.addEventListener('input', () => {
+        localStorage.setItem(key, el.innerHTML);
+      });
+    }
+
+    // Render skills
+    function renderSkills() {
+      const container = document.getElementById('skills-container');
+      const saved = localStorage.getItem('skills');
+      const skills = saved ? JSON.parse(saved) : defaultData.skills;
+      container.innerHTML = skills.map(s => `
+        <div class="flex flex-col items-center space-y-2">
+          <div class="skill-icon">${s.abbr}</div>
+          <span class="text-sm font-medium">${s.name}</span>
+        </div>
+      `).join('');
+    }
+
+    // Render projects
+    function renderProjects() {
+      const container = document.getElementById('projects-container');
+      const saved = localStorage.getItem('projects');
+      const projects = saved ? JSON.parse(saved) : defaultData.projects;
+      container.innerHTML = projects.map(p => `
+        <div class="project-card rounded-2xl overflow-hidden shadow-lg bg-white dark:bg-gray-800 transform transition-all duration-300 hover:scale-105">
+          <div class="p-6">
+            <h3 class="text-xl font-bold mb-3">${p.title}</h3>
+            <p class="mb-4 text-gray-600 dark:text-gray-300">${p.desc}</p>
+            <div class="mb-4">
+              <div class="flex flex-wrap gap-2">
+                ${p.tags.map(tag => `<span class="px-3 py-1 bg-blue-100 text-blue-800 text-sm rounded-full">${tag}</span>`).join('')}
+              </div>
+            </div>
+            <div class="flex space-x-4">
+              <a href="#" class="flex items-center space-x-2 text-blue-500 hover:text-blue-700 font-medium">
+                <i class="fab fa-github"></i> <span>Code</span>
+              </a>
+              <a href="#" class="flex items-center space-x-2 text-purple-500 hover:text-purple-700 font-medium">
+                <i class="fas fa-external-link-alt"></i> <span>Demo</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Render experience
+    function renderExperience() {
+      const container = document.getElementById('experience-container');
+      const saved = localStorage.getItem('experiences');
+      const exps = saved ? JSON.parse(saved) : defaultData.experiences;
+      container.innerHTML = exps.map(e => `
+        <div class="p-6 rounded-2xl bg-white dark:bg-gray-800 shadow-lg border-l-4 border-blue-500">
+          <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-3">
+            <div>
+              <h3 class="text-xl font-bold">${e.title}</h3>
+              <p class="text-blue-500 font-medium">${e.company}</p>
+            </div>
+            <span class="mt-2 md:mt-0 px-3 py-1 rounded-full text-sm bg-gray-200 text-gray-700 dark:bg-gray-700 dark:text-gray-300">
+              ${e.date}
+            </span>
+          </div>
+          <p class="text-gray-600 dark:text-gray-300">${e.desc}</p>
+        </div>
+      `).join('');
+    }
+
+    // Profile image upload
+    document.getElementById('profile-upload').addEventListener('change', e => {
+      const file = e.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const img = document.getElementById('profile-img');
+          img.src = ev.target.result;
+          localStorage.setItem('profileImage', ev.target.result);
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+
+    // Load profile image
+    window.addEventListener('DOMContentLoaded', () => {
+      const savedImg = localStorage.getItem('profileImage');
+      if (savedImg) {
+        document.getElementById('profile-img').src = savedImg;
+      }
+
+      setupEditable('#nav-name', 'nav-name');
+      setupEditable('#hero-title', 'hero-title');
+      setupEditable('#hero-subtitle', 'hero-subtitle');
+      setupEditable('#hero-desc', 'hero-desc');
+      setupEditable('#about-journey', 'about-journey');
+      setupEditable('#education', 'education');
+      setupEditable('#hobbies', 'hobbies');
+      setupEditable('#contact-intro', 'contact-intro');
+      setupEditable('#contact-info', 'contact-info');
+      setupEditable('#footer-text', 'footer-text');
+
+      renderSkills();
+      renderProjects();
+      renderExperience();
+    });
+
+    // === Original JS: dark mode, mobile menu, scroll, etc. ===
+    const darkModeToggle = document.getElementById('darkModeToggle');
+    const html = document.documentElement;
+    const savedDarkMode = localStorage.getItem('darkMode');
+    const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    if (savedDarkMode === 'true' || (!savedDarkMode && systemPrefersDark)) {
+      html.classList.add('dark');
+      darkModeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+    }
+    darkModeToggle.addEventListener('click', () => {
+      html.classList.toggle('dark');
+      const isDark = html.classList.contains('dark');
+      localStorage.setItem('darkMode', isDark);
+      darkModeToggle.innerHTML = isDark ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+    });
+
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    document.querySelectorAll('#mobileMenu a').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          window.scrollTo({ top: target.offsetTop - 80, behavior: 'smooth' });
+        }
+      });
+    });
+
+    const navLinks = document.querySelectorAll('.nav-link');
+    window.addEventListener('scroll', () => {
+      const sections = ['home', 'about', 'skills', 'projects', 'experience', 'contact'];
+      const scrollPosition = window.scrollY + 100;
+      sections.forEach(id => {
+        const section = document.getElementById(id);
+        if (section) {
+          const top = section.offsetTop;
+          const height = section.offsetHeight;
+          if (scrollPosition >= top && scrollPosition < top + height) {
+            navLinks.forEach(link => link.classList.remove('active'));
+            document.querySelector(`a[href="#${id}"]`)?.classList.add('active');
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>
