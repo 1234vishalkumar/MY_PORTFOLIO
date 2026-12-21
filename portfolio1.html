@@ -878,18 +878,102 @@
     .proj-thumb-btn {
       display: block; width: 100%; padding: 0; border: 1px solid var(--border);
       border-radius: 10px; overflow: hidden; background: var(--bg-card2);
-      aspect-ratio: 16 / 9; cursor: pointer;
+      aspect-ratio: 16 / 9; cursor: pointer; position: relative;
     }
     .proj-thumb-btn img {
       width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease;
     }
     .proj-thumb-btn:hover img { transform: scale(1.04); }
+    .proj-page-count {
+      position: absolute; bottom: 8px; right: 8px;
+      background: rgba(15,23,42,0.82); color: #f8fafc;
+      font-family: 'Fira Code', monospace; font-size: 0.66rem; font-weight: 600;
+      padding: 0.2rem 0.55rem; border-radius: 100px;
+      border: 1px solid rgba(255,255,255,0.16);
+      display: inline-flex; align-items: center; gap: 0.3rem;
+      backdrop-filter: blur(4px);
+    }
 
     /* Case Study Modal */
     .cs-image {
-      width: 100%; max-height: 360px; object-fit: cover;
-      border-radius: 12px; border: 1px solid var(--border); margin-bottom: 1.25rem;
+      width: 100%; max-height: 380px; object-fit: contain;
+      background: var(--bg-card2);
+      border-radius: 12px; border: 1px solid var(--border); display: block;
     }
+    .cs-carousel { margin-bottom: 1.2rem; }
+    .cs-stage { position: relative; border-radius: 12px; overflow: hidden; }
+    .cs-nav-btn {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      width: 36px; height: 36px; border-radius: 50%;
+      background: rgba(15,23,42,0.78); color: #f8fafc;
+      border: 1px solid rgba(255,255,255,0.2);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 0.85rem; backdrop-filter: blur(4px);
+      transition: background 0.18s, border-color 0.18s;
+    }
+    .cs-nav-btn:hover { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+    .cs-nav-btn.prev { left: 10px; }
+    .cs-nav-btn.next { right: 10px; }
+    .cs-caption-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+      font-size: 0.78rem; color: var(--text-muted); margin-top: 0.5rem;
+    }
+    .cs-counter { font-family: 'Fira Code', monospace; font-size: 0.72rem; color: var(--text-dim); flex-shrink: 0; }
+    .cs-thumbs {
+      display: flex; gap: 0.45rem; overflow-x: auto; padding: 0.5rem 0 0.15rem;
+    }
+    .cs-thumb {
+      width: 72px; height: 42px; flex-shrink: 0; padding: 0;
+      border: 2px solid transparent; border-radius: 6px; overflow: hidden;
+      background: var(--bg-card2); opacity: 0.65; transition: opacity 0.15s, border-color 0.15s;
+    }
+    .cs-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .cs-thumb:hover { opacity: 0.9; }
+    .cs-thumb.active { opacity: 1; border-color: var(--accent); }
+    .cs-snippet {
+      margin-top: 1rem; border: 1px solid var(--border);
+      border-radius: 11px; overflow: hidden; background: #0b1120;
+    }
+    [data-theme="light"] .cs-snippet { background: #1e293b; }
+    .cs-snippet-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+      padding: 0.48rem 0.85rem; background: rgba(255,255,255,0.04);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      font-family: 'Fira Code', monospace; font-size: 0.7rem; font-weight: 700;
+      color: #94a3b8; text-transform: uppercase; letter-spacing: 0.6px;
+    }
+    .cs-copy-btn {
+      background: rgba(255,255,255,0.08); color: #e2e8f0;
+      border: 1px solid rgba(255,255,255,0.14); border-radius: 6px;
+      padding: 0.2rem 0.55rem; font-size: 0.68rem; font-weight: 600;
+      display: inline-flex; align-items: center; gap: 0.3rem;
+    }
+    .cs-copy-btn:hover { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+    .cs-snippet pre {
+      margin: 0; padding: 0.9rem 1rem; overflow-x: auto;
+      font-family: 'Fira Code', monospace; font-size: 0.78rem;
+      line-height: 1.6; color: #e2e8f0; white-space: pre;
+    }
+    .gallery-edit-list { display: flex; flex-direction: column; gap: 0.5rem; margin: 0.6rem 0; }
+    .gallery-edit-row {
+      display: flex; align-items: center; gap: 0.6rem;
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 9px; padding: 0.45rem;
+    }
+    .gallery-edit-row img {
+      width: 68px; height: 42px; object-fit: cover; border-radius: 6px; flex-shrink: 0;
+    }
+    .gallery-edit-row input {
+      flex: 1; min-width: 0; background: var(--bg-card2); border: 1px solid var(--border);
+      border-radius: 7px; padding: 0.4rem 0.6rem; color: var(--text); font-size: 0.8rem;
+    }
+    .link-preset-row { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.35rem; }
+    .link-preset-chip {
+      font-size: 0.67rem; font-weight: 600; padding: 0.16rem 0.5rem;
+      border-radius: 100px; background: var(--bg); border: 1px solid var(--border);
+      color: var(--text-muted); transition: all 0.15s;
+    }
+    .link-preset-chip:hover { border-color: var(--accent); color: var(--accent); }
     .cs-grid {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
       gap: 0.85rem; margin: 1.15rem 0;
@@ -1454,6 +1538,7 @@
     let activeResumeObjectUrl = null;
     let modalSaveHandler = null;
     let activeProjectFilter = 'All';
+    let activeGallery = { slides: [], index: 0 };
 
     function saveState(msg) {
       try {
@@ -1837,6 +1922,96 @@
       renderSections();
     }
 
+    function getProjectSlides(p) {
+      const slides = [];
+      const seen = new Set();
+      if (Array.isArray(p.gallery)) {
+        p.gallery.forEach(item => {
+          const u = safeUrl(typeof item === 'string' ? item : item?.url, false, true);
+          if (u && !seen.has(u)) {
+            seen.add(u);
+            slides.push({ url: u, caption: (typeof item === 'object' && item?.caption) ? String(item.caption) : '' });
+          }
+        });
+      }
+      const cover = safeUrl(p.imageUrl, false, true);
+      if (cover && !seen.has(cover)) {
+        slides.unshift({ url: cover, caption: '' });
+      }
+      return slides;
+    }
+
+    function getProjectLinkIcon(label, url) {
+      const t = `${label || ''} ${url || ''}`.toLowerCase();
+      if (t.includes('github.com') || t.includes('gitlab.com') || t.includes('source') || /\brepo(sitory)?\b/.test(t)) return 'fab fa-github';
+      if (t.includes('pbix') || t.includes('download')) return 'fas fa-download';
+      if (t.includes('pdf') || /\breport\b/.test(t)) return 'fas fa-file-pdf';
+      if (t.includes('video') || t.includes('youtube') || t.includes('youtu.be') || t.includes('loom') || t.includes('walkthrough')) return 'fas fa-play-circle';
+      if (t.includes('dataset') || t.includes('kaggle') || /\bdata\b/.test(t) || t.includes('.csv')) return 'fas fa-database';
+      if (t.includes('powerbi') || t.includes('tableau') || t.includes('dashboard')) return 'fas fa-chart-bar';
+      return 'fas fa-external-link-alt';
+    }
+
+    function getProjectLinks(p) {
+      const links = [];
+      const cUrl = safeUrl(p.codeUrl);
+      const dUrl = safeUrl(p.demoUrl);
+      const eUrl = safeUrl(p.extraLinkUrl);
+      if (cUrl) {
+        const label = (p.codeLabel || '').trim() || 'Source Code';
+        links.push({ label, url: cUrl, icon: getProjectLinkIcon(label, cUrl), primary: false });
+      }
+      if (dUrl) {
+        const label = (p.demoLabel || '').trim() || 'Live Demo';
+        links.push({ label, url: dUrl, icon: getProjectLinkIcon(label, dUrl), primary: true });
+      }
+      if (eUrl) {
+        const label = (p.extraLinkLabel || '').trim() || 'Dataset / File';
+        links.push({ label, url: eUrl, icon: getProjectLinkIcon(label, eUrl), primary: false });
+      }
+      return links;
+    }
+
+    function renderGallerySlide() {
+      const slides = activeGallery.slides;
+      if (!slides.length) return;
+      const idx = ((activeGallery.index % slides.length) + slides.length) % slides.length;
+      activeGallery.index = idx;
+      const cur = slides[idx];
+      const img = document.getElementById('cs-active-img');
+      const cap = document.getElementById('cs-active-caption');
+      const ctr = document.getElementById('cs-active-counter');
+      if (img) { img.src = cur.url; img.alt = cur.caption || `Page ${idx + 1}`; }
+      if (cap) cap.textContent = cur.caption || (slides.length > 1 ? `Report Page ${idx + 1}` : '');
+      if (ctr) ctr.textContent = `${idx + 1} / ${slides.length}`;
+      document.querySelectorAll('.cs-thumb').forEach((el, i) => el.classList.toggle('active', i === idx));
+    }
+
+    function stepGallery(delta) {
+      activeGallery.index += delta;
+      renderGallerySlide();
+    }
+
+    function jumpGallery(idx) {
+      activeGallery.index = idx;
+      renderGallerySlide();
+    }
+
+    function copySnippetText(idx) {
+      const code = state.projects[idx]?.codeSnippet || '';
+      if (!code) return;
+      const btn = document.getElementById('cs-copy-btn');
+      const done = () => {
+        if (btn) {
+          btn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+          setTimeout(() => { if (btn) btn.innerHTML = '<i class="fas fa-copy"></i> Copy'; }, 1800);
+        }
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(done).catch(() => { fallbackCopy(code); done(); });
+      } else { fallbackCopy(code); done(); }
+    }
+
     function renderProjectsBody() {
       const list = state.projects || [];
       if (!list.length) {
@@ -1864,10 +2039,10 @@
       });
 
       const cardsHtml = indexed.map(({ p, idx }, renderIdx) => {
-        const codeUrl = safeUrl(p.codeUrl);
-        const demoUrl = safeUrl(p.demoUrl);
-        const imgUrl = safeUrl(p.imageUrl, false, true);
-        const hasCaseStudy = Boolean(imgUrl || p.problem || p.approach || p.impact);
+        const links = getProjectLinks(p);
+        const slides = getProjectSlides(p);
+        const coverUrl = slides[0]?.url || '';
+        const hasCaseStudy = Boolean(slides.length || p.problem || p.approach || p.impact || p.codeSnippet);
         const tags = Array.isArray(p.tags) ? p.tags.filter(Boolean) : String(p.tags || '').split(',').map(t => t.trim()).filter(Boolean);
         return `
           <div class="card proj-card reveal reveal-d${Math.min(renderIdx + 1, 3)}">
@@ -1875,24 +2050,25 @@
               <button class="chip-btn" title="Edit project" onclick="openProjectItemModal(${idx})"><i class="fas fa-pen"></i></button>
               <button class="chip-btn del" title="Delete project" onclick="deleteProject(${idx})"><i class="fas fa-trash"></i></button>
             </div>
-            ${imgUrl ? `<button type="button" class="proj-thumb-btn" onclick="openProjectCaseStudyModal(${idx})" aria-label="View case study for ${esc(p.title)}"><img src="${esc(imgUrl)}" alt="${esc(p.title)} preview" loading="lazy"/></button>` : ''}
+            ${coverUrl ? `<button type="button" class="proj-thumb-btn" onclick="openProjectCaseStudyModal(${idx})" aria-label="View case study for ${esc(p.title)}">
+              <img src="${esc(coverUrl)}" alt="${esc(p.title)} preview" loading="lazy"/>
+              ${slides.length > 1 ? `<span class="proj-page-count"><i class="fas fa-images"></i> ${slides.length} pages</span>` : ''}
+            </button>` : ''}
             <div class="proj-top">
               <div class="proj-icon">${renderIconMarkup(p.icon, 'fas fa-folder-open')}</div>
               <div class="proj-top-right">
                 ${p.featured ? '<span class="proj-featured-badge">Featured</span>' : ''}
-                ${(codeUrl || demoUrl) ? `<div class="proj-links">
-                  ${codeUrl ? `<a href="${esc(codeUrl)}" target="_blank" rel="noopener noreferrer" aria-label="View Source Code" title="View Source Code (GitHub)" class="proj-link"><i class="fab fa-github" aria-hidden="true"></i></a>` : ''}
-                  ${demoUrl ? `<a href="${esc(demoUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Open Live Demo" title="Open Live Demo" class="proj-link"><i class="fas fa-external-link-alt" aria-hidden="true"></i></a>` : ''}
-                </div>` : ''}
+                ${links.length ? `<div class="proj-links">${links.map(l =>
+                  `<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(l.label)}" title="${esc(l.label)}" class="proj-link"><i class="${esc(l.icon)}" aria-hidden="true"></i></a>`
+                ).join('')}</div>` : ''}
               </div>
             </div>
-            <div class="proj-title">${hasCaseStudy ? `<a href="javascript:void(0)" onclick="openProjectCaseStudyModal(${idx})">${esc(p.title)}</a>` : (demoUrl || codeUrl ? `<a href="${esc(demoUrl || codeUrl)}" target="_blank" rel="noopener noreferrer">${esc(p.title)}</a>` : esc(p.title))}</div>
+            <div class="proj-title">${hasCaseStudy ? `<a href="javascript:void(0)" onclick="openProjectCaseStudyModal(${idx})">${esc(p.title)}</a>` : (links[0] ? `<a href="${esc(links[0].url)}" target="_blank" rel="noopener noreferrer">${esc(p.title)}</a>` : esc(p.title))}</div>
             <div class="proj-desc">${esc(p.desc)}</div>
             ${tags.length ? `<div class="proj-tags">${tags.map(t => `<span class="proj-tag">${esc(t)}</span>`).join('')}</div>` : ''}
             <div class="proj-footer-links">
-              <button type="button" class="card-text-link" style="background:none;border:none;padding:0" onclick="openProjectCaseStudyModal(${idx})"><i class="fas fa-expand-alt"></i> Details</button>
-              ${codeUrl ? `<a href="${esc(codeUrl)}" target="_blank" rel="noopener noreferrer" class="card-text-link"><i class="fab fa-github"></i> Source Code</a>` : ''}
-              ${demoUrl ? `<a href="${esc(demoUrl)}" target="_blank" rel="noopener noreferrer" class="card-text-link"><i class="fas fa-external-link-alt"></i> Live Demo</a>` : ''}
+              <button type="button" class="card-text-link" style="background:none;border:none;padding:0" onclick="openProjectCaseStudyModal(${idx})"><i class="fas fa-expand-alt"></i> Details${slides.length > 1 ? ` (${slides.length})` : ''}</button>
+              ${links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer" class="card-text-link"><i class="${esc(l.icon)}"></i> ${esc(l.label)}</a>`).join('')}
             </div>
           </div>`;
       }).join('');
@@ -1903,28 +2079,54 @@
     function openProjectCaseStudyModal(idx) {
       const p = state.projects[idx];
       if (!p) return;
-      const codeUrl = safeUrl(p.codeUrl);
-      const demoUrl = safeUrl(p.demoUrl);
-      const imgUrl = safeUrl(p.imageUrl, false, true);
+      const links = getProjectLinks(p);
+      const slides = getProjectSlides(p);
+      activeGallery = { slides, index: 0 };
       const tags = Array.isArray(p.tags) ? p.tags.filter(Boolean) : String(p.tags || '').split(',').map(t => t.trim()).filter(Boolean);
       const blocks = [
         p.problem ? `<div class="cs-block"><div class="cs-block-label">Problem</div><p>${esc(p.problem)}</p></div>` : '',
-        p.approach ? `<div class="cs-block"><div class="cs-block-label">Approach</div><p>${esc(p.approach)}</p></div>` : '',
+        p.approach ? `<div class="cs-block"><div class="cs-block-label">Approach &amp; Data Model</div><p>${esc(p.approach)}</p></div>` : '',
         p.impact ? `<div class="cs-block"><div class="cs-block-label">Impact &amp; Metrics</div><p>${esc(p.impact)}</p></div>` : ''
       ].filter(Boolean).join('');
+
+      const galleryHtml = slides.length ? `
+        <div class="cs-carousel">
+          <div class="cs-stage">
+            <img id="cs-active-img" src="${esc(slides[0].url)}" alt="${esc(slides[0].caption || p.title)}" class="cs-image"/>
+            ${slides.length > 1 ? `
+              <button type="button" class="cs-nav-btn prev" onclick="stepGallery(-1)" aria-label="Previous page"><i class="fas fa-chevron-left"></i></button>
+              <button type="button" class="cs-nav-btn next" onclick="stepGallery(1)" aria-label="Next page"><i class="fas fa-chevron-right"></i></button>` : ''}
+          </div>
+          ${(slides.length > 1 || slides[0].caption) ? `<div class="cs-caption-bar">
+            <span id="cs-active-caption">${esc(slides[0].caption || `Report Page 1`)}</span>
+            ${slides.length > 1 ? `<span class="cs-counter" id="cs-active-counter">1 / ${slides.length}</span>` : ''}
+          </div>` : ''}
+          ${slides.length > 1 ? `<div class="cs-thumbs">${slides.map((s, i) =>
+            `<button type="button" class="cs-thumb${i === 0 ? ' active' : ''}" onclick="jumpGallery(${i})" title="${esc(s.caption || `Page ${i + 1}`)}"><img src="${esc(s.url)}" alt="${esc(s.caption || `Page ${i + 1}`)}"/></button>`
+          ).join('')}</div>` : ''}
+        </div>` : '';
+
+      const snippetHtml = p.codeSnippet ? `
+        <div class="cs-snippet">
+          <div class="cs-snippet-head">
+            <span><i class="fas fa-code" style="margin-right:0.35rem;color:var(--accent)"></i>${esc(p.snippetLabel || 'Key DAX / SQL Snippet')}</span>
+            <button type="button" class="cs-copy-btn" id="cs-copy-btn" onclick="copySnippetText(${idx})"><i class="fas fa-copy"></i> Copy</button>
+          </div>
+          <pre><code>${esc(p.codeSnippet)}</code></pre>
+        </div>` : '';
 
       openEditDialog({
         title: `${renderIconMarkup(p.icon, 'fas fa-folder-open')} ${esc(p.title)}${p.featured ? ' <span class="proj-featured-badge" style="margin-left:0.35rem">Featured</span>' : ''}`,
         bodyHtml: `
-          ${imgUrl ? `<img src="${esc(imgUrl)}" alt="${esc(p.title)} screenshot" class="cs-image"/>` : ''}
+          ${galleryHtml}
           <p style="font-size:0.94rem;color:var(--text-muted);line-height:1.8">${esc(p.desc || '')}</p>
           ${blocks ? `<div class="cs-grid">${blocks}</div>` : ''}
+          ${snippetHtml}
           ${tags.length ? `<div class="proj-tags" style="margin-top:1rem">${tags.map(t => `<span class="proj-tag">${esc(t)}</span>`).join('')}</div>` : ''}`,
         hideSave: true,
         extraFooter:
           (editMode ? `<button type="button" class="btn btn-soft btn-sm" onclick="openProjectItemModal(${idx})"><i class="fas fa-pen"></i> Edit Project</button>` : '') +
-          (codeUrl ? `<a href="${esc(codeUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm"><i class="fab fa-github"></i> Source Code</a>` : '') +
-          (demoUrl ? `<a href="${esc(demoUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm"><i class="fas fa-external-link-alt"></i> Live Demo</a>` : '')
+          links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer" class="btn ${l.primary ? 'btn-primary' : 'btn-ghost'} btn-sm"><i class="${esc(l.icon)}"></i> ${esc(l.label)}</a>`).join('')
       });
     }
 
@@ -2291,7 +2493,10 @@
     function openModal(id) { document.getElementById(id).classList.add('open'); }
     function closeModal(id) {
       document.getElementById(id).classList.remove('open');
-      if (id === 'edit-modal') modalSaveHandler = null;
+      if (id === 'edit-modal') {
+        modalSaveHandler = null;
+        activeGallery = { slides: [], index: 0 };
+      }
     }
 
       // Close modals on overlay click (guard for visitor-only exports)
@@ -2310,6 +2515,11 @@
         if (document.getElementById('resume-modal')?.classList.contains('open')) closeResumePreview();
         else if (document.getElementById('edit-modal')?.classList.contains('open')) closeModal('edit-modal');
         else if (document.getElementById('login-modal')?.classList.contains('open')) closeModal('login-modal');
+      } else if (activeGallery.slides.length > 1 && document.getElementById('edit-modal')?.classList.contains('open')) {
+        const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+        if (tag === 'input' || tag === 'textarea') return;
+        if (e.key === 'ArrowLeft') stepGallery(-1);
+        else if (e.key === 'ArrowRight') stepGallery(1);
       }
     });
 
@@ -2923,59 +3133,142 @@
     function openProjectItemModal(idx) {
       const isNew = idx < 0;
       const p = isNew
-        ? { icon: '💻', title: '', desc: '', tags: [], codeUrl: '', demoUrl: '', imageUrl: '', problem: '', approach: '', impact: '', featured: false }
+        ? {
+            icon: '📊', title: '', desc: '', tags: [],
+            codeUrl: '', codeLabel: 'Source Code',
+            demoUrl: '', demoLabel: 'PDF Report',
+            extraLinkUrl: '', extraLinkLabel: 'Dataset',
+            imageUrl: '', gallery: [],
+            problem: '', approach: '', impact: '',
+            snippetLabel: 'Key DAX Measure', codeSnippet: '',
+            featured: false
+          }
         : state.projects[idx];
       const tagsStr = Array.isArray(p.tags) ? p.tags.join(', ') : (p.tags || '');
-      let draftImg = safeUrl(p.imageUrl, false, true);
+      const draftGallery = getProjectSlides(p).map(s => ({ url: s.url, caption: s.caption || '' }));
 
       openEditDialog({
         title: `<i class="fas fa-folder-open" style="color:var(--accent)"></i> ${isNew ? 'Add Project' : 'Edit Project'}`,
         bodyHtml: `
           <div class="ef-row">
-            <div class="ef"><label for="pr-title">Project Title *</label><input type="text" id="pr-title" value="${esc(p.title)}" placeholder="Sales Analytics Dashboard"/></div>
-            <div class="ef"><label for="pr-icon">Icon (Emoji or FA class)</label><input type="text" id="pr-icon" value="${esc(p.icon || '💻')}" placeholder="📊 or fas fa-chart-bar"/></div>
+            <div class="ef"><label for="pr-title">Project Title *</label><input type="text" id="pr-title" value="${esc(p.title)}" placeholder="Sales Performance Dashboard (Power BI)"/></div>
+            <div class="ef"><label for="pr-icon">Icon (Emoji or FA class)</label><input type="text" id="pr-icon" value="${esc(p.icon || '📊')}" placeholder="📊 or fas fa-chart-bar"/></div>
           </div>
+
           <div class="editor-box">
             <div class="editor-box-head">
-              <span class="editor-box-title"><i class="fas fa-image"></i> Screenshot / Preview Image (optional)</span>
-              <div style="display:flex;gap:0.4rem">
-                <label class="btn btn-soft btn-sm" style="cursor:pointer;margin:0"><i class="fas fa-upload"></i> Upload<input type="file" id="pr-img-file" accept="image/*" style="display:none"/></label>
-                <button type="button" class="btn btn-danger btn-sm" id="pr-img-clear" title="Remove screenshot"><i class="fas fa-trash"></i></button>
+              <span class="editor-box-title"><i class="fas fa-images"></i> Dashboard Pages / Screenshots</span>
+              <label class="btn btn-soft btn-sm" style="cursor:pointer;margin:0"><i class="fas fa-upload"></i> Add Page(s)<input type="file" id="pr-gal-file" accept="image/*" multiple style="display:none"/></label>
+            </div>
+            <div id="pr-gal-list" class="gallery-edit-list"></div>
+            <div class="inline-add" style="margin-top:0.5rem">
+              <input type="text" id="pr-gal-url" placeholder="Or paste screenshot URL (https://...) and click Add" style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:0.46rem 0.7rem;color:var(--text);font-size:0.8rem"/>
+              <button type="button" class="btn btn-ghost btn-sm" id="pr-gal-add-url"><i class="fas fa-plus"></i> Add</button>
+            </div>
+            <div class="ef-hint" style="margin-top:0.4rem">Power BI Desktop tip: capture each report page (<code>Win+Shift+S</code> or export PDF → screenshot). Page 1 is the card cover.</div>
+          </div>
+
+          <div class="ef"><label for="pr-desc">Short Description</label><textarea id="pr-desc" rows="2" placeholder="Overview shown on the project card...">${esc(p.desc || '')}</textarea></div>
+
+          <div class="editor-box">
+            <div class="editor-box-head"><span class="editor-box-title"><i class="fas fa-link"></i> Project Links (Custom Labels)</span></div>
+            <div class="ef-row">
+              <div class="ef">
+                <label for="pr-code-lbl">Link 1 Label</label>
+                <input type="text" id="pr-code-lbl" value="${esc(p.codeLabel || 'Source Code')}" placeholder="Source Code"/>
+                <div class="link-preset-row">
+                  <button type="button" class="link-preset-chip" data-lbl-target="pr-code-lbl">Source Code</button>
+                  <button type="button" class="link-preset-chip" data-lbl-target="pr-code-lbl">Download .PBIX</button>
+                  <button type="button" class="link-preset-chip" data-lbl-target="pr-code-lbl">GitHub Repo</button>
+                </div>
+              </div>
+              <div class="ef">
+                <label for="pr-code">Link 1 URL</label>
+                <input type="text" id="pr-code" value="${esc(p.codeUrl || '')}" placeholder="https://github.com/user/repo"/>
               </div>
             </div>
-            <div id="pr-img-prev" style="margin-bottom:${draftImg ? '0.6rem' : '0'}">${draftImg ? `<img src="${esc(draftImg)}" alt="Preview" style="width:100%;max-height:150px;object-fit:cover;border-radius:8px;border:1px solid var(--border)"/>` : ''}</div>
-            <input type="text" id="pr-img-url" value="${esc(/^data:/i.test(draftImg) ? '' : draftImg)}" placeholder="Or paste image URL (https://...)" style="width:100%;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:0.5rem 0.7rem;color:var(--text);font-size:0.83rem"/>
-            <div class="ef-hint" style="margin-top:0.35rem">Uploaded screenshots are auto-compressed to keep your HTML fast and portable.</div>
+            <div class="ef-row">
+              <div class="ef">
+                <label for="pr-demo-lbl">Link 2 Label</label>
+                <input type="text" id="pr-demo-lbl" value="${esc(p.demoLabel || 'Live Demo')}" placeholder="PDF Report"/>
+                <div class="link-preset-row">
+                  <button type="button" class="link-preset-chip" data-lbl-target="pr-demo-lbl">PDF Report</button>
+                  <button type="button" class="link-preset-chip" data-lbl-target="pr-demo-lbl">Video Walkthrough</button>
+                  <button type="button" class="link-preset-chip" data-lbl-target="pr-demo-lbl">Live Demo</button>
+                </div>
+              </div>
+              <div class="ef">
+                <label for="pr-demo">Link 2 URL</label>
+                <input type="text" id="pr-demo" value="${esc(p.demoUrl || '')}" placeholder="https://drive.google.com/... or YouTube/Loom"/>
+              </div>
+            </div>
+            <div class="ef-row" style="margin-bottom:0">
+              <div class="ef" style="margin:0">
+                <label for="pr-extra-lbl">Link 3 Label (optional)</label>
+                <input type="text" id="pr-extra-lbl" value="${esc(p.extraLinkLabel || 'Dataset')}" placeholder="Dataset"/>
+                <div class="link-preset-row">
+                  <button type="button" class="link-preset-chip" data-lbl-target="pr-extra-lbl">Dataset</button>
+                  <button type="button" class="link-preset-chip" data-lbl-target="pr-extra-lbl">Download .PBIX</button>
+                  <button type="button" class="link-preset-chip" data-lbl-target="pr-extra-lbl">Kaggle</button>
+                </div>
+              </div>
+              <div class="ef" style="margin:0">
+                <label for="pr-extra-url">Link 3 URL (optional)</label>
+                <input type="text" id="pr-extra-url" value="${esc(p.extraLinkUrl || '')}" placeholder="https://kaggle.com/datasets/..."/>
+              </div>
+            </div>
           </div>
-          <div class="ef"><label for="pr-desc">Short Description</label><textarea id="pr-desc" rows="2" placeholder="Overview shown on the project card...">${esc(p.desc || '')}</textarea></div>
-          <div class="ef-row">
-            <div class="ef"><label for="pr-code"><i class="fab fa-github"></i> GitHub / Source URL</label><input type="text" id="pr-code" value="${esc(p.codeUrl || '')}" placeholder="https://github.com/user/repo"/></div>
-            <div class="ef"><label for="pr-demo"><i class="fas fa-external-link-alt"></i> Live Demo / Report URL</label><input type="text" id="pr-demo" value="${esc(p.demoUrl || '')}" placeholder="https://your-demo-url.com"/></div>
-          </div>
-          <div class="ef"><label for="pr-tags">Tags (comma-separated, also used for filters)</label><input type="text" id="pr-tags" value="${esc(tagsStr)}" placeholder="Python, SQL, Power BI"/></div>
+
+          <div class="ef"><label for="pr-tags">Tags (comma-separated, also used for filters)</label><input type="text" id="pr-tags" value="${esc(tagsStr)}" placeholder="Power BI, DAX, Power Query, SQL, Excel"/></div>
+
           <div class="editor-box">
             <div class="editor-box-head"><span class="editor-box-title">Case Study Details (optional, shown on Details click)</span></div>
-            <div class="ef"><label for="pr-prob">Problem</label><textarea id="pr-prob" rows="2" placeholder="What problem did you solve?">${esc(p.problem || '')}</textarea></div>
-            <div class="ef"><label for="pr-app">Approach / Tools</label><textarea id="pr-app" rows="2" placeholder="How did you clean, analyze, or build it?">${esc(p.approach || '')}</textarea></div>
-            <div class="ef" style="margin:0"><label for="pr-imp">Impact &amp; Metrics</label><textarea id="pr-imp" rows="2" placeholder="e.g. Processed 50k+ rows with 99.2% accuracy...">${esc(p.impact || '')}</textarea></div>
+            <div class="ef"><label for="pr-prob">Problem / Business Question</label><textarea id="pr-prob" rows="2" placeholder="What question did the dashboard answer?">${esc(p.problem || '')}</textarea></div>
+            <div class="ef"><label for="pr-app">Approach / Data Model &amp; Power Query</label><textarea id="pr-app" rows="2" placeholder="Data cleaning steps, star schema, relationships, DAX...">${esc(p.approach || '')}</textarea></div>
+            <div class="ef"><label for="pr-imp">Impact &amp; Key Insights</label><textarea id="pr-imp" rows="2" placeholder="e.g. Identified top 20% products driving 68% of revenue...">${esc(p.impact || '')}</textarea></div>
+            <div class="ef-row">
+              <div class="ef" style="margin:0">
+                <label for="pr-snip-lbl">Code Snippet Title (optional)</label>
+                <input type="text" id="pr-snip-lbl" value="${esc(p.snippetLabel || 'Key DAX Measure')}" placeholder="Key DAX Measure"/>
+                <div class="link-preset-row">
+                  <button type="button" class="link-preset-chip" data-lbl-target="pr-snip-lbl">Key DAX Measure</button>
+                  <button type="button" class="link-preset-chip" data-lbl-target="pr-snip-lbl">SQL Query</button>
+                  <button type="button" class="link-preset-chip" data-lbl-target="pr-snip-lbl">Power Query M</button>
+                </div>
+              </div>
+              <div class="ef" style="margin:0">
+                <label for="pr-snip">DAX / SQL / M Snippet (optional)</label>
+                <textarea id="pr-snip" rows="3" style="font-family:'Fira Code',monospace;font-size:0.76rem" placeholder="YoY Growth % = DIVIDE([Sales] - [Sales LY], [Sales LY], 0)">${esc(p.codeSnippet || '')}</textarea>
+              </div>
+            </div>
           </div>
+
           <label class="ef-check"><input type="checkbox" id="pr-featured" ${p.featured ? 'checked' : ''}/> Mark as Featured project</label>`,
         saveLabel: isNew ? 'Add Project' : 'Save Project',
         onSave: () => {
           const title = document.getElementById('pr-title').value.trim();
           if (!title) { showToast('Project title is required.', 'error'); return; }
-          const urlVal = document.getElementById('pr-img-url').value.trim();
+          const cleanGallery = draftGallery
+            .filter(g => safeUrl(g.url, false, true))
+            .map(g => ({ url: safeUrl(g.url, false, true), caption: (g.caption || '').trim() }));
           const rec = {
-            icon: document.getElementById('pr-icon').value.trim() || '💻',
+            icon: document.getElementById('pr-icon').value.trim() || '📊',
             title,
-            imageUrl: urlVal ? safeUrl(urlVal, false, true) : draftImg,
+            imageUrl: cleanGallery[0]?.url || '',
+            gallery: cleanGallery,
             desc: document.getElementById('pr-desc').value.trim(),
+            codeLabel: document.getElementById('pr-code-lbl').value.trim() || 'Source Code',
             codeUrl: safeUrl(document.getElementById('pr-code').value),
+            demoLabel: document.getElementById('pr-demo-lbl').value.trim() || 'Live Demo',
             demoUrl: safeUrl(document.getElementById('pr-demo').value),
+            extraLinkLabel: document.getElementById('pr-extra-lbl').value.trim() || 'Dataset',
+            extraLinkUrl: safeUrl(document.getElementById('pr-extra-url').value),
             tags: document.getElementById('pr-tags').value.split(',').map(t => t.trim()).filter(Boolean),
             problem: document.getElementById('pr-prob').value.trim(),
             approach: document.getElementById('pr-app').value.trim(),
             impact: document.getElementById('pr-imp').value.trim(),
+            snippetLabel: document.getElementById('pr-snip-lbl').value.trim() || 'Key DAX Measure',
+            codeSnippet: document.getElementById('pr-snip').value.trim(),
             featured: document.getElementById('pr-featured').checked
           };
           if (isNew) state.projects.push(rec);
@@ -2985,32 +3278,51 @@
         }
       });
 
-      function drawImgPrev() {
-        const el = document.getElementById('pr-img-prev');
-        if (!el) return;
-        el.style.marginBottom = draftImg ? '0.6rem' : '0';
-        el.innerHTML = draftImg ? `<img src="${esc(draftImg)}" alt="Preview" style="width:100%;max-height:150px;object-fit:cover;border-radius:8px;border:1px solid var(--border)"/>` : '';
+      function renderGalleryEditor() {
+        const listEl = document.getElementById('pr-gal-list');
+        if (!listEl) return;
+        listEl.innerHTML = draftGallery.map((g, i) => `
+          <div class="gallery-edit-row">
+            <img src="${esc(g.url)}" alt="Page ${i + 1}"/>
+            <input type="text" data-gcap="${i}" value="${esc(g.caption)}" placeholder="Page ${i + 1} caption (e.g. Executive Overview)"/>
+            ${i > 0 ? `<button type="button" class="icon-btn" style="width:28px;height:28px" data-gup="${i}" title="Move up"><i class="fas fa-arrow-up"></i></button>` : ''}
+            ${i < draftGallery.length - 1 ? `<button type="button" class="icon-btn" style="width:28px;height:28px" data-gdn="${i}" title="Move down"><i class="fas fa-arrow-down"></i></button>` : ''}
+            <button type="button" class="btn btn-danger btn-sm" style="padding:0.35rem 0.55rem" data-gdel="${i}" title="Remove page"><i class="fas fa-trash"></i></button>
+          </div>`).join('') || '<div class="ef-hint">No screenshots added yet.</div>';
+        listEl.querySelectorAll('[data-gcap]').forEach(el => el.oninput = e => draftGallery[+e.target.dataset.gcap].caption = e.target.value);
+        listEl.querySelectorAll('[data-gup]').forEach(el => el.onclick = e => { const i = +e.currentTarget.dataset.gup; [draftGallery[i-1], draftGallery[i]] = [draftGallery[i], draftGallery[i-1]]; renderGalleryEditor(); });
+        listEl.querySelectorAll('[data-gdn]').forEach(el => el.onclick = e => { const i = +e.currentTarget.dataset.gdn; [draftGallery[i+1], draftGallery[i]] = [draftGallery[i], draftGallery[i+1]]; renderGalleryEditor(); });
+        listEl.querySelectorAll('[data-gdel]').forEach(el => el.onclick = e => { draftGallery.splice(+e.currentTarget.dataset.gdel, 1); renderGalleryEditor(); });
       }
-      document.getElementById('pr-img-file').onchange = async e => {
-        const file = e.target.files?.[0];
-        if (!file) return;
-        try {
-          draftImg = await compressImageToDataUrl(file, 960, 0.8);
-          document.getElementById('pr-img-url').value = '';
-          drawImgPrev();
-        } catch (err) {
-          showToast('Could not read image file.', 'error');
+      renderGalleryEditor();
+
+      document.getElementById('pr-gal-file').onchange = async e => {
+        const files = [...(e.target.files || [])];
+        if (!files.length) return;
+        for (const file of files) {
+          try {
+            const url = await compressImageToDataUrl(file, 1100, 0.8);
+            const cleanName = file.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').trim();
+            draftGallery.push({ url, caption: cleanName });
+          } catch (err) {
+            showToast(`Skipped "${file.name}" (invalid image).`, 'error');
+          }
         }
+        e.target.value = '';
+        renderGalleryEditor();
       };
-      document.getElementById('pr-img-url').oninput = e => {
-        const u = safeUrl(e.target.value, false, true);
-        if (u) { draftImg = u; drawImgPrev(); }
+      document.getElementById('pr-gal-add-url').onclick = () => {
+        const inp = document.getElementById('pr-gal-url');
+        const u = safeUrl(inp.value, false, true);
+        if (!u) { showToast('Enter a valid image URL.', 'error'); return; }
+        draftGallery.push({ url: u, caption: '' });
+        inp.value = '';
+        renderGalleryEditor();
       };
-      document.getElementById('pr-img-clear').onclick = () => {
-        draftImg = '';
-        document.getElementById('pr-img-url').value = '';
-        drawImgPrev();
-      };
+      document.querySelectorAll('[data-lbl-target]').forEach(btn => btn.onclick = () => {
+        const target = document.getElementById(btn.dataset.lblTarget);
+        if (target) target.value = btn.textContent.trim();
+      });
     }
 
     function deleteProject(idx, reopenList = false) {
