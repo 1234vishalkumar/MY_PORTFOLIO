@@ -1,0 +1,69 @@
+# Render Blueprint Specification
+# Deploys:
+#   1. Static Site (React + Vite + TypeScript frontend)
+#   2. Optional Web Service (FastAPI contact form backend)
+# Docs: https://render.com/docs/blueprint-spec
+
+services:
+  # ------------------------------------------------------------
+  # 1. FRONTEND — Static Site
+  # ------------------------------------------------------------
+  - type: web
+    name: vishal-kumar-portfolio
+    runtime: static
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_URL
+        sync: false # Set to your deployed contact API URL, e.g. https://vishal-kumar-contact-api.onrender.com
+      - key: VITE_SITE_URL
+        sync: false # Set to your deployed frontend URL or custom domain
+    routes:
+      # SPA fallback so refreshing /projects/:slug never returns 404
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /assets/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+
+  # ------------------------------------------------------------
+  # 2. BACKEND — FastAPI Contact API (Optional separate service)
+  # ------------------------------------------------------------
+  - type: web
+    name: vishal-kumar-contact-api
+    runtime: python
+    rootDir: backend
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: ALLOWED_ORIGINS
+        sync: false # Exact deployed frontend URL, e.g. https://vishal-kumar-portfolio.onrender.com
+      - key: CONTACT_RECEIVER_EMAIL
+        sync: false # Inbox receiving messages
+      - key: CONTACT_FROM_EMAIL
+        sync: false # Verified sender address (e.g. onboarding@resend.dev or your domain)
+      - key: RESEND_API_KEY
+        sync: false # Recommended for Render (HTTPS port 443)
+      - key: SMTP_HOST
+        value: smtp.gmail.com
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_USER
+        sync: false # Alternative to Resend — use an App Password
+      - key: SMTP_PASSWORD
+        sync: false # Secret — never commit or expose in frontend
+      - key: RATE_LIMIT_SECONDS
+        value: "30"
