@@ -36,6 +36,14 @@ export function Education() {
                 <p className="mt-2 text-sm font-medium text-accent-dark dark:text-accent">
                   {edu.institution}
                 </p>
+                {edu.affiliation && (
+                  <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">{edu.affiliation}</p>
+                )}
+                {edu.score && (
+                  <div className="mt-3">
+                    <Badge variant="accent">{edu.score}</Badge>
+                  </div>
+                )}
                 <p className="mt-3 flex-1 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
                   {edu.details}
                 </p>

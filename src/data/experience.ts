@@ -9,23 +9,29 @@ export interface ExperienceItem {
   tools: string[];
 }
 
+/** Reverse chronological order (most recent first) */
 export const experiences: ExperienceItem[] = [
   {
     id: 'human-archive',
     company: 'Human Archive Technologies',
-    role: 'Data Quality Analyst / Quality Control',
+    role: 'Data Quality Analyst (Quality Control Centre)',
     period: 'August 2026 – December 2026',
     location: 'Bengaluru, India',
-    type: 'Full-Time / Role',
+    type: 'Quality Control',
     responsibilities: [
-      'Video data annotation across structured task workflows.',
-      'Manual labelling and systematic review of dataset samples.',
-      'Hand tracking annotation with close attention to spatial accuracy.',
-      'Quality assurance and validation against defined task specifications.',
-      'Reviewing annotated data to identify inconsistencies and maintain accuracy.',
-      'Maintaining strict consistency with evolving project guidelines.',
+      'Action-based video data annotation across structured task workflows.',
+      'Bounding box face and hand tracking with spatial consistency.',
+      '21 anatomical hand keypoint labelling for fine-grained motion capture data.',
+      'Manual review and quality assurance validation against task specifications.',
+      'Checking annotated data for accuracy and guideline consistency.',
     ],
-    tools: ['Video Annotation', 'Hand Tracking', 'Data QA', 'Quality Validation'],
+    tools: [
+      'Video Annotation',
+      'Bounding Box Tracking',
+      '21 Hand Keypoints',
+      'Quality Assurance',
+      'Data Validation',
+    ],
   },
   {
     id: 'metiskill',
@@ -35,11 +41,11 @@ export const experiences: ExperienceItem[] = [
     location: 'Bengaluru, India',
     type: 'Internship',
     responsibilities: [
-      'Data cleaning and transformation using Microsoft Excel.',
-      'SQL-based data manipulation, filtering, and query-driven preparation.',
-      'Exploratory data analysis using Python, Pandas, and NumPy.',
-      'Building interactive Power BI dashboards to surface business metrics.',
-      'Creating structured reports and data visualizations for review.',
+      'Data cleaning and transformation using Excel.',
+      'SQL-based data manipulation.',
+      'Data analysis using Python, Pandas and NumPy.',
+      'Building interactive Power BI dashboards.',
+      'Creating reports and data visualizations.',
     ],
     tools: ['Excel', 'SQL', 'Python', 'Pandas', 'NumPy', 'Power BI'],
   },

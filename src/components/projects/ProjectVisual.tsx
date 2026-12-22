@@ -169,58 +169,54 @@ export function ProjectVisual({ project, className = '' }: ProjectVisualProps) {
       {project.visualKey === 'datamend' && (
         <svg viewBox="0 0 320 180" className="relative z-10 h-full w-full" aria-hidden="true">
           {[
-            { x: 24, label: 'INGEST', sub: 'Profile' },
-            { x: 118, label: 'VALIDATE', sub: 'Clean' },
-            { x: 212, label: 'ANALYZE', sub: 'BI & SQL' },
-          ].map((node, i) => (
+            { x: 18, y: 26, w: 88, label: 'PREP STUDIO', sub: 'Clean & Cap' },
+            { x: 116, y: 26, w: 88, label: '6D QUALITY', sub: 'Rules & Drift' },
+            { x: 214, y: 26, w: 88, label: 'DUCKDB SQL', sub: 'Workspace' },
+            { x: 18, y: 86, w: 88, label: 'ANALYSIS', sub: 'ECharts Lab' },
+            { x: 116, y: 86, w: 88, label: 'DASHBOARDS', sub: 'Multi-Page' },
+            { x: 214, y: 86, w: 88, label: 'AI ASSISTANT', sub: 'In Progress', planned: true },
+          ].map((node) => (
             <g key={node.label}>
               <rect
                 x={node.x}
-                y="46"
-                width="84"
-                height="72"
-                rx="10"
+                y={node.y}
+                width={node.w}
+                height="48"
+                rx="8"
                 fill="#18181b"
-                stroke={i === 1 ? '#10b981' : '#27272a'}
-                strokeDasharray={i === 2 ? '4 4' : undefined}
+                stroke={node.planned ? '#fbbf24' : node.label === '6D QUALITY' ? '#10b981' : '#27272a'}
+                strokeDasharray={node.planned ? '4 3' : undefined}
               />
               <text
-                x={node.x + 12}
-                y="74"
-                fill={i === 1 ? '#10b981' : '#71717a'}
-                fontSize="8"
+                x={node.x + 10}
+                y={node.y + 18}
+                fill={node.planned ? '#fbbf24' : '#10b981'}
+                fontSize="7"
                 fontFamily="JetBrains Mono, monospace"
               >
-                0{i + 1} · {node.label}
+                {node.label}
               </text>
               <text
-                x={node.x + 12}
-                y="96"
+                x={node.x + 10}
+                y={node.y + 35}
                 fill="#e4e4e7"
-                fontSize="12"
+                fontSize="10"
                 fontWeight="600"
                 fontFamily="Space Grotesk, sans-serif"
               >
                 {node.sub}
               </text>
-              {i < 2 && (
-                <path
-                  d={`M ${node.x + 84} 82 L ${node.x + 94} 82`}
-                  stroke="#10b981"
-                  strokeWidth="2"
-                />
-              )}
             </g>
           ))}
           <text
             x="160"
-            y="148"
+            y="156"
             textAnchor="middle"
-            fill="#fbbf24"
-            fontSize="9"
+            fill="#a1a1aa"
+            fontSize="8.5"
             fontFamily="JetBrains Mono, monospace"
           >
-            ARCHITECTURE BLUEPRINT · IN DEVELOPMENT
+            REACT · TYPESCRIPT · FASTAPI · DUCKDB
           </text>
         </svg>
       )}

@@ -10,7 +10,7 @@ interface ProjectCardProps {
 }
 
 export function ProjectCard({ project }: ProjectCardProps) {
-  const isOngoing = project.status === 'In Development';
+  const isOngoing = project.status === 'Active Development';
 
   return (
     <SpotlightCard className="flex h-full flex-col">
@@ -25,9 +25,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
       <div className="flex flex-1 flex-col p-6">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <Badge variant={isOngoing ? 'amber' : 'accent'}>{project.status}</Badge>
-          <span className="font-mono text-[11px] text-zinc-500">
-            {project.categories[0]}
-          </span>
+          <span className="font-mono text-[11px] text-zinc-500">{project.timeline}</span>
         </div>
 
         <Link to={`/projects/${project.slug}`} className="group/title">

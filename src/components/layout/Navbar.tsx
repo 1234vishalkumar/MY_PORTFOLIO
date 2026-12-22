@@ -84,7 +84,7 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
                   <button
                     type="button"
                     onClick={() => goToSection(item.id)}
-                    className={`relative rounded-full px-3 py-1.5 text-xs font-medium transition-colors ${
+                    className={`relative whitespace-nowrap rounded-full px-2.5 py-1.5 text-xs font-medium transition-colors xl:px-3 ${
                       active
                         ? 'text-zinc-900 dark:text-zinc-50'
                         : 'text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100'

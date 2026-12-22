@@ -35,9 +35,9 @@ export const profile: ProfileConfig = {
   resumeFileName: 'Vishal-Kumar-Resume.pdf',
   portraitUrl: '',
   aboutParagraphs: [
-    'I hold a Bachelor of Engineering in Information Science and Engineering from AMC Engineering College, Bengaluru. My work sits at the intersection of reliable data and practical software engineering.',
-    'Through hands-on roles in data quality analysis and data analytics, I have worked closely with raw and structured datasets — reviewing video and manual annotations for consistency, cleaning and transforming records with Excel and SQL, analyzing patterns with Python, and translating findings into interactive Power BI dashboards.',
-    'Beyond analytics, I build full-stack web tools and machine learning projects — from text classification APIs and genomic sequence modeling to DataMend, an ongoing intelligent data preparation and business intelligence platform.',
+    'I am a Bachelor of Engineering graduate in Information Science and Engineering from AMC Engineering College (VTU, CGPA: 7.44), based in Bengaluru. My work sits at the intersection of trustworthy data and practical software engineering.',
+    'Through hands-on industry experience, I have worked on action-based video data annotation, bounding box tracking, 21-point anatomical hand keypoint labelling, and structured quality assurance — alongside cleaning and transforming datasets in Excel and SQL, analyzing patterns with Python, and building interactive Power BI dashboards.',
+    'Beyond analytics, I build machine learning workflows and web applications — including the Enhanced DNA Forensic Analyst System, Fake News Analyzer, and DataMend, an actively developed data preparation, data quality management, and BI platform.',
   ],
   focusAreas: [
     {
@@ -46,14 +46,14 @@ export const profile: ProfileConfig = {
         'Cleaning, structuring, and visualizing data with SQL, Excel, Python, and Power BI to support clear reporting and operational decisions.',
     },
     {
-      title: 'Data Quality & Assurance',
+      title: 'Data Quality & Annotation',
       description:
-        'Manual review, video and hand-tracking annotation, edge-case validation, and guideline enforcement so downstream models and reports stay reliable.',
+        'Action-based video annotation, bounding box face and hand tracking, 21 anatomical hand keypoint labelling, and strict QA validation.',
     },
     {
       title: 'ML & Software Engineering',
       description:
-        'End-to-end applications across Python, FastAPI, Streamlit, Scikit-learn, React, Django, and Node.js — turning analysis into usable software.',
+        'End-to-end systems across Python, FastAPI, Streamlit, Scikit-learn, DuckDB, React, TypeScript, Django, and Node.js.',
     },
   ],
   openToRoles: [

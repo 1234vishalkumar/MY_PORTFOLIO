@@ -6,6 +6,16 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://vishalkumar.dev/projects/enhanced-dna-forensic-analyst-system</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://vishalkumar.dev/projects/datamend</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://vishalkumar.dev/projects/fake-news-analyzer</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -16,18 +26,8 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://vishalkumar.dev/projects/genetic-marker-identification-ml</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://vishalkumar.dev/projects/orange-support-hub</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://vishalkumar.dev/projects/datamend</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
   </url>
 </urlset>

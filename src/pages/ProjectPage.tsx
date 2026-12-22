@@ -1,15 +1,17 @@
 import { useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowLeft, ArrowRight, ArrowUpRight, CheckCircle2, Clock, Github } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, CheckCircle2, Clock, GitFork, Github, Star } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
 import { ProjectVisual } from '../components/projects/ProjectVisual';
 import { Badge } from '../components/ui/Badge';
 import { getProjectBySlug, projects } from '../data';
+import { useGitHubRepo } from '../hooks/useGitHubRepo';
 import { NotFoundPage } from './NotFoundPage';
 
 export function ProjectPage() {
   const { slug } = useParams<{ slug: string }>();
   const project = slug ? getProjectBySlug(slug) : undefined;
+  const repoMeta = useGitHubRepo(project?.githubUrl);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' });
@@ -25,7 +27,7 @@ export function ProjectPage() {
 
   const currentIdx = projects.findIndex((p) => p.slug === project.slug);
   const nextProject = projects[(currentIdx + 1) % projects.length];
-  const isOngoing = project.status === 'In Development';
+  const isOngoing = project.status === 'Active Development';
 
   return (
     <motion.article
@@ -47,6 +49,7 @@ export function ProjectPage() {
           {isOngoing && <Clock className="h-3 w-3" />}
           {project.status}
         </Badge>
+        <Badge variant="outline">{project.timeline}</Badge>
         {project.categories.map((cat) => (
           <Badge key={cat} variant="outline">
             {cat}
@@ -88,9 +91,23 @@ export function ProjectPage() {
         {!project.githubUrl && !project.liveUrl && (
           <span className="rounded-xl border border-zinc-200 bg-zinc-100 px-4 py-2 font-mono text-xs text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">
             {isOngoing
-              ? 'Repository will be linked once initial release is published.'
+              ? 'Repository will be linked once public release is published.'
               : 'Local Power BI Desktop / portfolio project.'}
           </span>
+        )}
+        {repoMeta && (
+          <div className="inline-flex flex-wrap items-center gap-3 rounded-xl border border-zinc-200 bg-white/80 px-3.5 py-2 font-mono text-xs text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300">
+            {repoMeta.language && <span>{repoMeta.language}</span>}
+            <span className="inline-flex items-center gap-1">
+              <Star className="h-3.5 w-3.5 text-amber-500" />
+              {repoMeta.stars}
+            </span>
+            <span className="inline-flex items-center gap-1">
+              <GitFork className="h-3.5 w-3.5 text-zinc-400" />
+              {repoMeta.forks}
+            </span>
+            <span className="text-zinc-500">Updated {repoMeta.updatedAt}</span>
+          </div>
         )}
       </div>
 
@@ -122,7 +139,7 @@ export function ProjectPage() {
 
       <section className="mt-8 rounded-2xl border border-zinc-200 bg-white/80 p-6 sm:p-8 dark:border-zinc-800 dark:bg-surface-darkCard">
         <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-accent-dark dark:text-accent">
-          {isOngoing ? 'Current Status' : 'Key Features'}
+          {isOngoing ? 'Implemented Modules' : 'Key Features'}
         </h2>
         <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
           {project.features.map((feat) => (

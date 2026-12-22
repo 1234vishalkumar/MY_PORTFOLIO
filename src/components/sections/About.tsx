@@ -47,8 +47,14 @@ export function About() {
                   {degree.degree}
                 </div>
                 <div className="text-xs text-zinc-600 dark:text-zinc-400">
-                  {degree.institution} · {degree.location}
+                  {degree.institution}
+                  {degree.affiliation ? ` · ${degree.affiliation}` : ''}
                 </div>
+                {degree.score && (
+                  <div className="mt-1 font-mono text-xs font-medium text-accent-dark dark:text-accent">
+                    {degree.score}
+                  </div>
+                )}
               </div>
             </div>
           </MotionReveal>
